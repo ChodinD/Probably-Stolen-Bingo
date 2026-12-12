@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111713">
+    <title>Goal Bingo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+      <span class="theme-swatch" aria-hidden="true"></span>
+      <span id="theme-toggle-label">Blue &amp; pink theme</span>
+    </button>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">A little progress adds up</p>
+        <h1>Goal Bingo<span aria-hidden="true">.</span></h1>
+        <p class="intro">Pick a square to see the goal. Make your own kind of progress, one square at a time.</p>
+      </header>
+
+      <section class="bingo-section" aria-labelledby="board-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Your board</p>
+            <h2 id="board-title">Five by five</h2>
+          </div>
+          <div class="board-actions">
+            <p class="board-hint">Choose a goal to see its details and progress</p>
+            <button id="shuffle-board" class="shuffle-button" type="button">Shuffle board</button>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <table class="bingo-board" aria-label="Goal Bingo board">
+            <thead>
+              <tr>
+                <th scope="col">B</th>
+                <th scope="col">I</th>
+                <th scope="col">N</th>
+                <th scope="col">G</th>
+                <th scope="col">O</th>
+              </tr>
+            </thead>
+            <tbody id="bingo-board"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="goal-details" aria-labelledby="details-title" aria-live="polite">
+        <div class="detail-marker" aria-hidden="true">↳</div>
+        <div class="detail-copy">
+          <p class="eyebrow" id="detail-label">Goal details</p>
+          <h2 id="details-title">Choose a square</h2>
+          <p id="details-description">Select any goal on your board and its details will show up here.</p>
+          <div class="goal-progress">
+            <div class="progress-heading">
+              <span>Goal progress</span>
+              <output id="progress-value">Not done</output>
+            </div>
+            <div id="progress-control"></div>
+            <p class="progress-help" id="progress-help">Choose a goal to update its progress. Changes save automatically.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">There’s no wrong way to make progress.</footer>
+    </main>
+  </body>
+</html>
