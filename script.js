@@ -176,6 +176,15 @@ function setHighlightedText(element, text) {
   element.append(document.createTextNode(text.slice(lastIndex)));
 }
 
+function saveBoard(boardGoals) {
+  const savedBoard = boardGoals.map(({ id, target, faction }) => ({ id, target, faction }));
+  try {
+    localStorage.setItem(boardKey, JSON.stringify(savedBoard));
+  } catch (error) {
+    console.error("Could not save bingo board.", error);
+  }
+}
+
 function loadBoard() {
   try {
     const storedBoard = localStorage.getItem(boardKey);
@@ -216,11 +225,7 @@ function loadBoard() {
   }
 
   const board = createRandomBoard();
-  try {
-    localStorage.setItem(boardKey, JSON.stringify(board.map(({ id, target, faction }) => ({ id, target, faction }))));
-  } catch (error) {
-    console.error("Could not save bingo board.", error);
-  }
+  saveBoard(board);
   return board;
 }
 
@@ -481,14 +486,6 @@ function renderBoard() {
     cell.append(button);
     row.append(cell);
   });
-}
-
-function saveBoard(nextGoals) {
-  try {
-    localStorage.setItem(boardKey, JSON.stringify(nextGoals.map(({ id, target, faction }) => ({ id, target, faction }))));
-  } catch (error) {
-    console.error("Could not save bingo board.", error);
-  }
 }
 
 renderBoard();
